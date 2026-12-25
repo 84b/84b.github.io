@@ -2,117 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slop Factory — personal video production &amp; publishing tool</title>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif;
-         margin: 0; background: #0b0b12; color: #e8e8f0; line-height: 1.65; }
-  nav { position: sticky; top: 0; background: #0e0e16f2; backdrop-filter: blur(6px);
-        border-bottom: 1px solid #23233a;
-        padding: 12px 24px; display: flex; gap: 20px; align-items: center;
-        flex-wrap: wrap; z-index: 5; }
-  nav b { font-size: 1.05em; color: #fff; }
-  nav a { color: #9aa; text-decoration: none; font-size: 0.95em; }
-  nav a:hover { color: #4ee1ff; }
-  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
-  h1 { font-size: 2.2em; margin: 0.35em 0 0.15em;
-       background: linear-gradient(90deg, #4ee1ff, #b26bff, #ff4ecd);
-       -webkit-background-clip: text; background-clip: text; color: transparent; }
-  h2 { font-size: 1.35em; margin-top: 2em; color: #fff; }
-  .tag { color: #9aa0b8; font-size: 1.15em; margin-bottom: 1.6em; }
-  .card { background: #14141f; border: 1px solid #262640; border-radius: 14px;
-          padding: 18px 22px; margin: 14px 0; }
-  .card h3 { margin: 0 0 6px; font-size: 1.02em; color: #4ee1ff; }
-  .card p { margin: 0; color: #b8bcd0; }
-  .card a { color: #ff4ecd; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-          gap: 14px; }
-  .step { display: flex; gap: 14px; margin: 18px 0; align-items: flex-start; }
-  .step .n { background: linear-gradient(135deg, #4ee1ff, #ff4ecd); color: #0b0b12;
-             border-radius: 50%; width: 34px; height: 34px; display: flex;
-             align-items: center; justify-content: center; font-weight: 800;
-             flex: none; }
-  .step div b { color: #fff; }
-  img.shot { width: 100%; border-radius: 12px; border: 1px solid #2c2c48;
-             margin: 10px 0 4px; }
-  .cap { color: #8b8fa8; font-size: 0.88em; margin: 0 0 18px; }
-  footer { border-top: 1px solid #23233a; margin-top: 40px; padding: 26px 20px;
-           color: #8b8fa8; font-size: 0.92em; text-align: center; }
-  footer a { color: #4ee1ff; }
-</style>
+<title>84b</title>
+<meta name="description" content="84b. Programming since 12 in C++ and Python: game cheats, reverse engineering, malware analysis and smart-contract security.">
+<meta name="theme-color" content="#0b1030">
+<meta property="og:title" content="84b">
+<meta property="og:description" content="84b. Programming since 12 in C++ and Python: game cheats, reverse engineering, malware analysis and smart-contract security.">
+<meta property="og:url" content="https://84b.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav>
-  <img src="img/logo.png" alt="Slop Factory logo" style="width:34px;height:34px;border-radius:50%">
-  <b>Slop Factory</b>
-  <a href="#what">What it does</a>
-  <a href="#how">How it works</a>
-  <a href="#inside">Inside the tool</a>
-  <a href="terms.html">Terms of Service</a>
-  <a href="privacy.html">Privacy Policy</a>
-</nav>
-<main>
-  <img src="img/logo.png" alt="Slop Factory" style="width:96px;height:96px;border-radius:50%;margin-top:8px">
-  <h1>Slop Factory</h1>
-  <p class="tag">A personal desktop tool for producing and publishing
-  original short-form quiz videos to the operator's own TikTok account.</p>
-
-  <h2 id="what">What it does</h2>
-  <div class="grid">
-    <div class="card"><h3>Produces quiz videos</h3>
-      <p>Renders original 9:16 quiz videos — voiceover, synced captions,
-      question cards, countdowns, music and graphics — entirely on the
-      operator's computer.</p></div>
-    <div class="card"><h3>Publishes via official APIs</h3>
-      <p>Uploads finished videos to the operator's own TikTok account
-      using TikTok's official Content Posting API — as reviewable drafts,
-      or direct posts with caption and cover set.</p></div>
-    <div class="card"><h3>Tracks performance</h3>
-      <p>A private analytics dashboard reads the account's own follower
-      and per-video statistics to guide what gets made next.</p></div>
-    <div class="card"><h3>Single operator</h3>
-      <p>Runs locally (the dashboard lives at localhost), connects only to
-      accounts the operator owns via TikTok's official login, and is not
-      offered as a service to anyone else.</p></div>
+<header class="hero stage" id="stage">
+  <canvas id="game" tabindex="-1" aria-label="First-person shooter"></canvas>
+  <nav>
+    <a class="home" href="./">84b</a>
+    <a href="#story">Story</a>
+    <a href="#projects">Projects</a>
+    <a href="https://github.com/84b">GitHub</a>
+  </nav>
+  <div class="intro">
+    <h1>I’ve loved programming since I was 12</h1>
+    <p class="lead">C++, Python and reverse engineering. It started with making cheats for games like AssaultCube, so this is a shooter with its memory wide open. Go cheat in it.</p>
+    <div class="start">
+      <button type="button" class="go" id="play">Play</button>
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+    </div>
+    <p class="keys mouse"><b>WASD</b> move, <b>mouse</b> aim and shoot, <b>R</b> reload, <b>Esc</b> pause and use the memory</p>
+    <p class="keys thumb">Drag on the left to move, on the right to look. Pause to use the memory below.</p>
   </div>
-
-  <h2 id="how">How it works</h2>
-  <div class="step"><div class="n">1</div><div>
-    <b>Create.</b> The operator picks a quiz format and topic; the tool
-    writes, fact-checks and renders a finished video with voiceover,
-    captions and on-screen question cards.</div></div>
-  <div class="step"><div class="n">2</div><div>
-    <b>Review.</b> Every video is previewed in the local dashboard's
-    library before anything is published.</div></div>
-  <div class="step"><div class="n">3</div><div>
-    <b>Publish.</b> After a one-time TikTok login (OAuth), videos upload
-    to the operator's own account through the official Content Posting
-    API.</div></div>
-  <div class="step"><div class="n">4</div><div>
-    <b>Learn.</b> The analytics view tracks views, likes and followers
-    over time so the next videos improve on the last.</div></div>
-
-  <h2 id="inside">Inside the tool</h2>
-  <img class="shot" src="img/analytics.png" alt="Analytics dashboard">
-  <p class="cap">The analytics view: account growth and per-video
-  performance, read via TikTok's official API for the operator's own
-  account.</p>
-  <img class="shot" src="img/publish.png" alt="Publishing dashboard">
-  <p class="cap">The publish view: the operator's own TikTok account,
-  connected through TikTok's official login, with the publishing queue
-  beside it.</p>
-
-  <h2>Privacy in one line</h2>
-  <div class="card"><p>No analytics trackers, no third-party data, no
-  other users — access tokens stay on the operator's own machine. Full
-  details in the <a href="privacy.html">Privacy Policy</a>.</p></div>
+  <button type="button" class="pad" id="pause">Pause</button>
+  <button type="button" class="pad" id="fire">Fire</button>
+    <div class="scan">
+      <form id="scan" autocomplete="off">
+        <label for="find">Scan for</label>
+        <input id="find" inputmode="decimal" placeholder="100">
+        <button class="go">Scan</button>
+        <button type="button" id="reset">Clear</button>
+      </form>
+      <output id="msg">This is the game’s real memory. Your health is 100, so scan for 100.</output>
+      <div class="mem" id="mem"></div>
+      <form id="edit" autocomplete="off" hidden>
+        <label for="val" id="addr">Address</label>
+        <input id="val" inputmode="decimal">
+        <button class="go">Write</button>
+        <button type="button" id="freeze">Freeze</button>
+      </form>
+      <ul class="todo">
+        <li id="t1">Freeze your health</li>
+        <li id="t2">Never reload again</li>
+        <li id="t3">Run faster (speed starts at 3)</li>
+      </ul>
+    </div>
+</header>
+<main>
+<section class="story" id="story">
+  <article>
+    <b class="num" style="--t:var(--brick);--c:#b0603f">12</b>
+    <div><h2>Game cheats</h2><p>I started programming and went straight for game cheats, on games like AssaultCube. That got me into C++, Python and reverse engineering.</p></div>
+  </article>
+  <article>
+    <b class="num" style="--t:var(--concrete);--c:#b9b4a6">13</b>
+    <div><h2>Malware analysis</h2><p>A year later I hopped into malware analysis. Same habit of taking a program apart to see what it really does, on programs that don’t want you to know.</p></div>
+  </article>
+  <article>
+    <b class="num" style="--t:var(--crate);--c:#c4955a">Now</b>
+    <div><h2>Smart contracts</h2><p>These days I look for bugs in DeFi contracts that could lose people’s money, and report them privately to the project.</p></div>
+  </article>
+</section>
+<section class="work" id="projects">
+  <h2>Projects</h2>
+  <div class="list">
+    <article class="triage">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Many contracts narrowing down to one finding"><circle cx="20" cy="24" r="9" fill="#10163a"/><circle cx="20" cy="53" r="9" fill="#10163a"/><circle cx="20" cy="82" r="9" fill="#10163a"/><circle cx="20" cy="111" r="9" fill="#10163a"/><circle cx="20" cy="140" r="9" fill="#10163a"/><circle cx="20" cy="169" r="9" fill="#10163a"/><circle cx="20" cy="198" r="9" fill="#10163a"/><circle cx="20" cy="227" r="9" fill="#10163a"/><circle cx="20" cy="256" r="9" fill="#10163a"/><circle cx="49" cy="24" r="9" fill="#10163a"/><circle cx="49" cy="53" r="9" fill="#10163a"/><circle cx="49" cy="82" r="9" fill="#10163a"/><circle cx="49" cy="111" r="9" fill="#10163a"/><circle cx="49" cy="140" r="9" fill="#10163a"/><circle cx="49" cy="169" r="9" fill="#10163a"/><circle cx="49" cy="198" r="9" fill="#10163a"/><circle cx="49" cy="227" r="9" fill="#10163a"/><circle cx="49" cy="256" r="9" fill="#10163a"/><circle cx="78" cy="24" r="9" fill="#10163a"/><circle cx="78" cy="53" r="9" fill="#10163a"/><circle cx="78" cy="82" r="9" fill="#10163a"/><circle cx="78" cy="111" r="9" fill="#10163a"/><circle cx="78" cy="140" r="9" fill="#10163a"/><circle cx="78" cy="169" r="9" fill="#10163a"/><circle cx="78" cy="198" r="9" fill="#10163a"/><circle cx="78" cy="227" r="9" fill="#10163a"/><circle cx="78" cy="256" r="9" fill="#10163a"/><circle cx="107" cy="24" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="107" cy="53" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="107" cy="82" r="9" fill="#10163a"/><circle cx="107" cy="111" r="9" fill="#10163a"/><circle cx="107" cy="140" r="9" fill="#10163a"/><circle cx="107" cy="169" r="9" fill="#10163a"/><circle cx="107" cy="198" r="9" fill="#10163a"/><circle cx="107" cy="227" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="107" cy="256" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="152" cy="67.5" r="9" fill="#10163a"/><circle cx="152" cy="96.5" r="9" fill="#10163a"/><circle cx="152" cy="125.5" r="9" fill="#10163a"/><circle cx="152" cy="154.5" r="9" fill="#10163a"/><circle cx="152" cy="183.5" r="9" fill="#10163a"/><circle cx="152" cy="212.5" r="9" fill="#10163a"/><circle cx="181" cy="67.5" r="9" fill="#10163a"/><circle cx="181" cy="96.5" r="9" fill="#10163a"/><circle cx="181" cy="125.5" r="9" fill="#10163a"/><circle cx="181" cy="154.5" r="9" fill="#10163a"/><circle cx="181" cy="183.5" r="9" fill="#10163a"/><circle cx="181" cy="212.5" r="9" fill="#10163a"/><circle cx="210" cy="67.5" r="9" fill="#10163a"/><circle cx="210" cy="96.5" r="9" fill="#10163a"/><circle cx="210" cy="125.5" r="9" fill="#10163a"/><circle cx="210" cy="154.5" r="9" fill="#10163a"/><circle cx="210" cy="183.5" r="9" fill="#10163a"/><circle cx="210" cy="212.5" r="9" fill="#10163a"/><circle cx="239" cy="67.5" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="239" cy="96.5" r="9" fill="#10163a"/><circle cx="239" cy="125.5" r="9" fill="#10163a"/><circle cx="239" cy="154.5" r="9" fill="#10163a"/><circle cx="239" cy="183.5" r="9" fill="#10163a"/><circle cx="239" cy="212.5" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="284" cy="96.5" r="9" fill="#10163a"/><circle cx="284" cy="125.5" r="9" fill="#10163a"/><circle cx="284" cy="154.5" r="9" fill="#10163a"/><circle cx="284" cy="183.5" r="9" fill="#10163a"/><circle cx="313" cy="96.5" r="9" fill="#10163a"/><circle cx="313" cy="125.5" r="9" fill="#10163a"/><circle cx="313" cy="154.5" r="9" fill="#10163a"/><circle cx="313" cy="183.5" r="9" fill="#10163a"/><circle cx="342" cy="96.5" r="9" fill="#10163a"/><circle cx="342" cy="125.5" r="9" fill="#10163a"/><circle cx="342" cy="154.5" r="9" fill="#10163a"/><circle cx="342" cy="183.5" r="9" fill="#10163a"/><circle cx="371" cy="96.5" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="371" cy="125.5" r="9" fill="#10163a"/><circle cx="371" cy="154.5" r="9" fill="#10163a"/><circle cx="371" cy="183.5" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="416" cy="125.5" r="9" fill="#10163a"/><circle cx="416" cy="154.5" r="9" fill="#10163a"/><circle cx="445" cy="125.5" r="9" fill="#10163a"/><circle cx="445" cy="154.5" r="9" fill="#10163a"/><circle cx="474" cy="125.5" r="9" fill="#10163a"/><circle cx="474" cy="154.5" r="9" fill="#10163a"/><circle cx="503" cy="125.5" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="503" cy="154.5" r="7.5" fill="none" stroke="#10163a" stroke-width="2"/><circle cx="588" cy="140" r="36" fill="#2146e8"/></svg>
+      <h3>defi-vuln-triage</h3>
+      <p>How I hunt for bugs in smart contracts, with part of the Python tooling behind it. Every bug has to be proven on a local fork before I call it real, and I never touch live funds.</p>
+      <p class="links"><a class="go" href="https://github.com/84b/defi-vuln-triage">View on GitHub</a><a href="https://github.com/84b/defi-vuln-triage/blob/main/METHODOLOGY.md">Read the methodology</a></p>
+    </article>
+    <article class="shooter">
+      <img id="still" alt="A soldier facing the player beside a wooden crate">
+      <h3>Memory shooter</h3>
+      <p>The game at the top of this page. It’s a raycaster written from scratch in plain JavaScript, with all of its state in one block of memory, so the scanner is reading and writing the real thing.</p>
+      <p class="links"><a class="go" href="https://github.com/84b/84b.github.io/blob/main/game.js">Read the source</a><a href="#">Play it</a></p>
+    </article>
+  </div>
+  <footer><span>84b</span><a href="https://github.com/84b">GitHub</a></footer>
+</section>
 </main>
-<footer>
-  <a href="terms.html">Terms of Service</a> ·
-  <a href="privacy.html">Privacy Policy</a> ·
-  Contact: 84b84b84b84b@proton.me
-</footer>
+<script src="game.js"></script>
 </body>
 </html>
